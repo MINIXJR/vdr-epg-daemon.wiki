@@ -68,4 +68,4 @@ Sie werden mit epgd installiert und lesen direkt aus der Datenbank. Datenbank, B
 | `epgd-dropall` | Tabellen löschen, um neu zu beginnen |
 
 ---
-◀ [[Vorgaben für neue Timer]] | [[Home]]
+◀ [[EPG-Regeln]] | [[Home]]

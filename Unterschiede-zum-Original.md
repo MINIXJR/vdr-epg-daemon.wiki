@@ -17,6 +17,7 @@ Stand: 24.12.2026, verglichen mit horchis epgd 1.4.38, epg2vdr 1.2.32 und scrape
 | NAS nicht erreichbar | Aufnahmen gelten als gelöscht | Einträge bleiben eine einstellbare Zahl von Tagen |
 | [[Fehlerstellen in Aufnahmen]] | – | Anzahl, Position und Einordnung im WebIf |
 | Aufnahme wiederholen lassen | – | Knopf *Noch einmal aufnehmen* |
+| [[EPG-Regeln]] | – | Titel, Untertitel und Beschreibung der Sendungen (extern und DVB) durch eigene Regeln korrigieren, mit Vorschau im WebIf |
 | [[Vorgaben für neue Timer]] | Weckzeit fest 48 Stunden | Priorität, Lebensdauer und Weckzeit einstellbar, Weckzeit auch je Suchtimer |
 
 ## Geändertes Verhalten

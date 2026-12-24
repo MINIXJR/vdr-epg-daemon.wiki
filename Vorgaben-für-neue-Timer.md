@@ -31,4 +31,4 @@ Zu beachten:
 | `pr/webif-timer-defaults` | – |
 
 ---
-◀ [[Fehlerstellen in Aufnahmen]] | [[Home]] | [[Fehlerbehebung]] ▶
+◀ [[Fehlerstellen in Aufnahmen]] | [[Home]] | [[EPG-Regeln]] ▶

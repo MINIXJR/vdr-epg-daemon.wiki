@@ -59,6 +59,7 @@ Alle Programme arbeiten mit derselben Datenbank. epgd und epghttpd laufen nur au
 - [[Gemeinsame Aufnahmeordner]] — Aufnahmen auf dem NAS stehen nur einmal in der Liste
 - [[Fehlerstellen in Aufnahmen]] — wo der Empfang gestört war und ob es die Sendung betrifft
 - [[Vorgaben für neue Timer]] — Priorität, Lebensdauer und Weckzeit
+- [[EPG-Regeln]] — Titel, Untertitel und Beschreibung korrigieren
 
 **Weiteres**
 
