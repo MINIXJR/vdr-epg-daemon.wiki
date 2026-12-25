@@ -2,7 +2,7 @@
 
 Diese Seite listet alles auf, was meine Forks vom Original unterscheidet. Im übrigen Wiki sind diese Punkte mit **[Fork/MINIXJR]** gekennzeichnet.
 
-Stand: 24.12.2026, verglichen mit horchis epgd 1.4.38, epg2vdr 1.2.32 und scraper2vdr 1.1.5. Meine Forks beruhen auf denselben Versionen. Was horchi danach geändert hat, ist noch nicht enthalten.
+Stand: 25.12.2026, verglichen mit horchis epgd 1.4.38, epg2vdr 1.2.32 und scraper2vdr 1.1.5. Meine Forks beruhen auf denselben Versionen. Was horchi danach geändert hat, ist noch nicht enthalten.
 
 ## Neue Funktionen
 
@@ -18,12 +18,14 @@ Stand: 24.12.2026, verglichen mit horchis epgd 1.4.38, epg2vdr 1.2.32 und scrape
 | [[Fehlerstellen in Aufnahmen]] | – | Anzahl, Position und Einordnung im WebIf |
 | Aufnahme wiederholen lassen | – | Knopf *Noch einmal aufnehmen* |
 | [[EPG-Regeln]] | – | Titel, Untertitel und Beschreibung der Sendungen (extern und DVB) durch eigene Regeln korrigieren, mit Vorschau im WebIf |
+| Dauer als Suchkriterium | – | Mindest- und Höchstdauer in Suche und Suchtimer, siehe [[Timer und Suchtimer]] |
 | [[Vorgaben für neue Timer]] | Weckzeit fest 48 Stunden | Priorität, Lebensdauer und Weckzeit einstellbar, Weckzeit auch je Suchtimer |
 
 ## Geändertes Verhalten
 
 **epgd und epghttpd**
 
+- Geplante Timer von Suchtimern werden nach EPG-Änderungen erneut geprüft und entfernt, wenn die Sendung nicht mehr passt oder die Folge schon aufgenommen oder geplant ist ([[Timer und Suchtimer]]). Im Original wird das nur beim Anlegen geprüft.
 - Hat ein Suchtimer keine Priorität oder Lebensdauer, gilt der Standard des aufnehmenden VDR. Im Original wird 0 gesetzt.
 - Die Übersicht zeigt jede Aufnahme nur einmal statt einmal je VDR ([[Gemeinsame Aufnahmeordner]]).
 - *Laufende Aufnahmen* enthält nur Timer, die wirklich aufnehmen, *Letzte Aufnahmen* nur fertige Aufnahmen.
@@ -52,6 +54,7 @@ Für die übrigen Punkte:
 |---|---|---|
 | Aufnahmen in der Übersicht nur einmal | epgd | `pr/overview-recordings-once` |
 | nur laufende bzw. fertige Aufnahmen in der Übersicht | epgd | `pr/overview-running-timers`, `pr/overview-finished-recordings` |
+| Prüfung geplanter Timer, Dauer als Suchkriterium | epgd, epg2vdr | `pr/searchtimer-duration` |
 | Seriendaten in Schritten | epgd | `pr/recording-rescrap` |
 | verlorener Aufnahmestart | epg2vdr | `pr/lost-recording-trigger` |
 | sauberes Beenden, unterbrochene Aufnahmen | epg2vdr | `pr/update-thread-stop` |

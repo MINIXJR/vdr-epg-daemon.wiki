@@ -41,6 +41,9 @@ Weitere Kriterien:
 - Kategorie, Genre und Tipps
 - Kanäle, auch als Ausschluss oder Nummernbereich
 - Sendungsbeginn und Wochentage
+- **Dauer min./max.** in Minuten **[Fork/MINIXJR]**, ein Feld kann leer bleiben
+
+Mit der Dauer lassen sich Spielfilme und Serien auch dann trennen, wenn die Kategorie im EPG fehlt oder nicht stimmt: mindestens 75 Minuten findet auch kürzere Spielfilme, höchstens 60 Minuten die meisten Serien. Es zählt die Sendezeit laut EPG, bei Privatsendern also mit Werbung.
 
 *Ignoriere fehlende EPG Info* lässt Sendungen auch dann zu, wenn eine Angabe wie Staffel oder Jahr fehlt.
 
@@ -59,6 +62,24 @@ Ein Suchtimer legt für seine Treffer automatisch Timer an. Es gibt ihn für Auf
 | Wecken **[Fork/MINIXJR]** | eigene Weckzeit für die Timer dieses Suchtimers |
 
 Die Treffer lassen sich vorab ansehen, auf Wunsch nur die, für die wirklich ein Timer entstünde.
+
+### Prüfung geplanter Timer
+
+**[Fork/MINIXJR]** Das EPG ändert sich oft noch, nachdem ein Timer angelegt wurde. Nach jeder Änderung prüft epgd deshalb auch die schon geplanten Timer der Suchtimer. Ein Timer wird entfernt, wenn
+
+- seine Sendung nicht mehr zum Suchtimer passt, weil sich z. B. Titel, Kategorie oder Uhrzeit geändert haben oder die Suche geändert wurde
+- der Untertitel beim Anlegen noch fehlte und sich jetzt zeigt, dass die Folge schon aufgenommen oder geplant ist. Das gilt nur, wenn der Suchtimer Wiederholungen nach Titel und Kurztext vermeidet.
+
+Der Grund steht in der Auftragshistorie, eine Mail oder eine Meldung am Fernseher gibt es nicht. Passt die Sendung später wieder, entsteht ein neuer Timer.
+
+Nicht entfernt werden:
+
+- selbst angelegte und im WebIf oder im Menü von epg2vdr geänderte Timer
+- Timer von ausgeschalteten Suchtimern
+- Timer, deren Sendung in weniger als 30 Minuten beginnt
+- Timer, bei denen sich ein vorhandener Untertitel nur geändert hat, auch wenn der neue in der Historie steht. Manche Sender ersetzen ihn kurz vorher durch einen allgemeinen Text.
+
+**Vorsicht:** Änderungen im Timermenü von VDR selbst erkennt epgd nicht. Ein dort geänderter Timer kann entfernt werden.
 
 ## Auftragshistorie
 
