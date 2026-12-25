@@ -45,6 +45,36 @@ Gruppen: `title`, `shorttext`, `description`, mit `a` davor wird angehängt, mit
 
 Sind beim Ersetzen mehrere Felder angekreuzt, wird jedes für sich bearbeitet. Eine Bedingung wird nur einmal geprüft, bevor das erste Feld geändert ist. Einen Titel leert eine Regel nie.
 
+## Reguläre Ausdrücke
+
+Die Muster sind reguläre Ausdrücke nach **PCRE2** (Perl Compatible Regular Expressions, die Syntax von Perl). Damit gehen z.B. auch `\d`, `\s`, `\b`, `.*?`, `(?!…)`, `(?<=…)` und benannte Gruppen `(?<name>…)`. epgd und epg2vdr benutzen dieselbe Prüfung und die PCRE2-Bibliothek des Systems, unter Ubuntu 24.04 ist das Version 10.42. Die vollständige Syntax steht in der [Dokumentation von PCRE2](https://www.pcre.org/current/doc/html/pcre2syntax.html).
+
+Zum Ausprobieren auf Seiten wie [regex101](https://regex101.com) die Variante *PCRE2* wählen. Ausdrücke in Suchtimern wertet dagegen die Datenbank aus, den Platzhalter `{title}` (siehe unten) gibt es dort nicht.
+
+- Das Muster steht ohne umschließende `/`.
+- Es passt an jeder Stelle des Textes, `^` und `$` binden es an Anfang und Ende.
+- *Groß-/Kleinschreibung ignorieren* und *Alle Treffer ersetzen* sind eigene Schalter im Dialog. Ohne den zweiten wird nur der erste Treffer ersetzt.
+- Weitere Optionen lassen sich an den Anfang des Musters schreiben, z.B. `(?s)`, damit `.` auch Zeilenumbrüche in der Beschreibung trifft.
+- Im WebIf angelegte Regeln arbeiten mit UTF-8: `.` und `\w` treffen auch einen Umlaut. Importierte Regeln behalten die Schalter aus der Datei. Fehlt dort `u`, zählt ein Umlaut als zwei Zeichen, `\w` trifft ihn nicht, und *Groß-/Kleinschreibung ignorieren* wirkt nur auf A bis Z.
+- Im Ersatztext stehen `$1` oder `${name}` für eine Gruppe, `$$` für ein Dollarzeichen und `\U…\E` für Großbuchstaben.
+- Ein ungültiges Muster lehnt der Dialog mit einer Fehlermeldung ab. Ist ein Muster für eine Sendung zu aufwendig, wird es dort übersprungen und eine Warnung ins Log geschrieben.
+
+## Titel vor dem Untertitel entfernen
+
+Manche Sender wiederholen den Titel am Anfang des Untertitels, z.B. „Der Grinch Fantasy, USA 1999“ bei der Sendung „Der Grinch“. Dafür gibt es ab epgd 1.4.38 (Build 429) und epg2vdr 1.2.32 (Build 248) den Platzhalter `{title}`. Er steht im Muster für den Titel der Sendung, so wie ihn die Regeln darüber hinterlassen haben:
+
+| Feld der Regel | Wert |
+|---|---|
+| Art | *Text ersetzen* |
+| Feld | *Untertitel* |
+| Muster | `^{title}(?:[\s:\|\/]+\|$)` |
+| Ersatztext | leer |
+| *Groß-/Kleinschreibung ignorieren* | an |
+
+Die Regel gehört weit nach oben, damit die folgenden schon den gekürzten Untertitel sehen. Sonderzeichen im Titel stören nicht. Der Platzhalter geht auch im Muster der Bedingung, nicht im Ersatztext. Ein älteres epg2vdr kennt ihn nicht, dort bewirkt die Regel nichts.
+
+Fehlt eine Beschreibung, verschiebt der VDR einen langen Untertitel in die Beschreibung, bevor die Regeln laufen. Dann bleibt der Titel dort stehen.
+
 ## Rückgängig machen
 
 epgd bewahrt den Text des Anbieters auf. Wird eine Regel gelöscht oder ausgeschaltet, stehen nach dem Speichern wieder die alten Texte da. Ausnahme: Genre, Land, Jahr und Altersfreigabe bleiben stehen, bis die Sendung vorbei ist.

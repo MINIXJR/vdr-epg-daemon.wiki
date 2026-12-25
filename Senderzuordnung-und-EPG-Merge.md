@@ -47,7 +47,7 @@ Bildformat und Tonspuren liefert nur der DVB-Stream. Sie fehlen daher bei Sendun
 
 | merge | Rolle |
 |:---:|---|
-| 0 | kein Abgleich mit dem DVB-Stream |
+| 0 | kein Abgleich mit dem DVB-Stream, es erscheinen nur die Sendungen des Anbieters |
 | 1 | führender Anbieter |
 | 2 | Rückfall: wird verwendet, wenn der führende Anbieter schlechtere Daten liefert, z. B. keine passende Sendung oder kein Bild |
 | 3 | wie 2, zusätzlich ersetzen seine Bilder die des führenden Anbieters |
@@ -60,6 +60,19 @@ xyz:373:3 = S19.2E-1-1019-10301
 ```
 
 Wird der merge-Wert einer Zeile geändert, lädt epgd die Sendungen dieses Anbieters für den Sender neu.
+
+### DVB-EPG eines Senders ausblenden
+
+Soll ein Sender nur das EPG des Plugins zeigen, bekommt dieses **merge 0**, im WebIf *0 – kein Merge*:
+
+```
+sngtv:50:0 = S19.2E-1-1078-28676
+```
+
+- Eine zusätzliche Zeile mit der Quelle `vdr` ist nicht nötig. Der merge-Wert einer `vdr`-Zeile hat keine Wirkung, es zählt nur der des Plugins.
+- Die DVB-Sendungen werden weiter gespeichert, aber nicht angezeigt und nicht von Suchtimern benutzt.
+- Wird ein Sender von merge 1 auf 0 umgestellt, bleiben die schon zusammengeführten DVB-Sendungen der nächsten 72 Stunden sichtbar, bis sie vorbei sind.
+- Bildformat, Tonspuren und die Startzeiten aus dem DVB-Stream fehlen dann.
 
 ## Kontrolle
 
